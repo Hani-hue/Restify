@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restify - Focus & Relax</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-light"> <!-- Default Tema Terang -->
+    <div class="container">
+        <header>
+            <h1>Restify</h1>
+            <!-- Tombol Pengaturan -->
+            <button id="btn-settings" class="icon-btn">Settings</button>
+        </header>
+
+        <div class="timer-card">
+            <div class="mode-switch">
+                <button id="btn-focus" class="mode-btn active">Focus</button>
+                <button id="btn-break" class="mode-btn">Break</button>
+            </div>
+
+            <div class="timer-display" id="timer">25:00</div>
+
+            <button id="btn-start" class="main-btn">START</button>
+        </div>
+        
+        <p class="status-text" id="status-message">Time to Focus!</p>
+    </div>
+
+    <!-- MODAL PENGATURAN -->
+    <div id="settings-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Settings</h2>
+            <span id="close-settings" class="close-btn">&times;</span>
+        </div>
+        <div class="modal-body">
+            
+            <!-- FORM DURASI KUSTOM (Dipindahkan ke Sini) -->
+            <div class="setting-group" style="border-bottom: 1px dashed var(--text-color); padding-bottom: 15px;">
+                <label>Custom Duration (Minutes):</label>
+                <div style="display: flex; gap: 15px; margin-bottom: 10px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <input type="number" id="input-focus-time" value="25" min="1" style="width: 70px; text-align: center; font-weight: bold; padding: 6px; border: 2px solid var(--text-color); border-radius: 6px; background: var(--bg-color); color: var(--text-color);">
+                        <span style="font-weight: 600;">Focus</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <input type="number" id="input-break-time" value="5" min="1" style="width: 70px; text-align: center; font-weight: bold; padding: 6px; border: 2px solid var(--text-color); border-radius: 6px; background: var(--bg-color); color: var(--text-color);">
+                        <span style="font-weight: 600;">Break</span>
+                    </div>
+                </div>
+                <button id="btn-save-timer" class="main-btn" style="width: 100%; font-size: 1rem; padding: 8px; border-radius: 6px;">Apply New Timer</button>
+            </div>
+
+            <!-- Pengaturan Lainnya Tetap di Bawahnya -->
+            <div class="setting-group" style="margin-top: 15px;">
+                <label>Theme Mode:</label>
+                <div class="toggle-buttons">
+                    <button id="theme-light-btn" class="toggle-btn active">Light</button>
+                    <button id="theme-dark-btn" class="toggle-btn">Dark</button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label for="alarm-sound-select">Alarm Sound:</label>
+                <select id="alarm-sound-select">
+                    <option value="default">Default Beep</option>
+                    <option value="bell">Digital Bell</option>
+                    <option value="custom">Upload Custom Audio...</option>
+                </select>
+                <input type="file" id="custom-audio-file" accept="audio/*" style="display: none; margin-top: 8px;">
+                <span id="custom-audio-name" style="font-size: 0.85rem; display: block; margin-top: 5px;"></span>
+            </div>
+
+            <div class="setting-group">
+                <label for="volume-slider">Alarm Volume: <span id="volume-val">80%</span></label>
+                <input type="range" id="volume-slider" min="0" max="100" value="80">
+            </div>
+
+            <div class="setting-group">
+                <label>Desktop Notification:</label>
+                <button id="btn-request-notif" class="secondary-btn" style="width: 100%;">Enable Notification</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- MODAL POP-UP ALARM SELESAI -->
+    <div id="alert-modal" class="modal">
+        <div class="alert-content">
+            <h2 id="alert-title">Time's Up!</h2>
+            <p id="alert-text">Waktu telah habis.</p>
+            <button id="btn-alert-close" class="main-btn">OK, Lanjutkan</button>
+        </div>
+    </div>
+
+
+
+    <!-- Toast Alert Melayang -->
+<div id="toast-alert" class="toast">✓ Changes saved successfully!</div>
+
+    <!-- Elemen Audio Tersembunyi untuk Audio Kustom -->
+    <audio id="hidden-audio-player"></audio>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+:root {
+    /* Base color palette */
+    --primary-cream: #FFF2BA;
+    --primary-blue: #0F3C65;
+    
+    /* Dynamic variables */
+    --bg-color: #FFF2BA;
+    --text-color: #0F3C65;
+    --card-bg: #FFF2BA;
+    --card-border: #0F3C65;
+    --shadow-color: #0F3C65;
+}
+
+/* Class Modifier untuk Dark Mode */
+body.theme-dark {
+    --bg-color: #121212;
+    --text-color: #FFF2BA;
+    --card-bg: #1e1e1e;
+    --card-border: #0F3C65;
+    --shadow-color: #000000;
+}
+
+/* Class Modifier khusus saat break (Kombinasi warna dibalik jika di Light Mode) */
+body.theme-light.break-mode {
+    --bg-color: #0F3C65;
+    --text-color: #FFF2BA;
+    --card-bg: #0F3C65;
+    --card-border: #FFF2BA;
+    --shadow-color: #FFF2BA;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.icon-btn {
+    background: rgba(15, 60, 101, 0.1);
+    border: 2px solid var(--text-color);
+    color: var(--text-color);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+body.theme-dark .icon-btn {
+    background: rgba(255, 242, 186, 0.1);
+}
+
+.timer-card {
+    background-color: var(--card-bg);
+    border: 3px solid var(--card-border);
+    border-radius: 20px;
+    padding: 30px 20px;
+    box-shadow: 0 8px 0px var(--shadow-color);
+    transition: all 0.4s ease;
+}
+
+.mode-switch {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.mode-btn {
+    background: transparent;
+    border: 2px solid transparent;
+    color: var(--text-color);
+    padding: 8px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.mode-btn.active {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+.timer-display {
+    font-size: 6.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    font-variant-numeric: tabular-nums;
+}
+
+.main-btn {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    width: 80%;
+    box-shadow: 0 4px 0px rgba(0,0,0,0.2);
+}
+
+.main-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0px rgba(0,0,0,0.2);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    border: 2px solid var(--text-color);
+    color: var(--text-color);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.status-text {
+    margin-top: 25px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* SYSTEM MODAL (SETTINGS & ALERT) */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content, .alert-content {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 3px solid var(--text-color);
+    padding: 25px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    position: relative;
+    animation: modalSlide 0.3s ease;
+}
+
+.alert-content {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.alert-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 15px;
+    animation: shake 0.5s infinite;
+}
+
+@keyframes modalSlide {
+    from { transform: translateY(-30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shake {
+    0% { transform: rotate(0); }
+    25% { transform: rotate(10deg); }
+    75% { transform: rotate(-10deg); }
+    100% { transform: rotate(0); }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--text-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.setting-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.setting-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.setting-group select, .setting-group input[type="range"] {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 2px solid var(--text-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.toggle-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 8px;
+    background: transparent;
+    border: 2px solid var(--text-color);
+    color: var(--text-color);
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.toggle-btn.active {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+/* Styling Toast Alert Melayang */
+.toast {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: #0F3C65; /* Warna teks utama sebagai background toast */
+    color: #FFF2BA;            /* Warna latar utama sebagai teks toast */
+    text-align: center;
+    border-radius: 8px;
+    padding: 12px 24px;
+    position: fixed;
+    z-index: 200; /* Harus di atas modal settings */
+    left: 50%;
+    top: 30px;
+    transform: translateX(-50%) translateY(-20px);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+/* Class pembantu untuk memicu animasi muncul */
+.toast.show {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Modifikasi kosmetik jika sedang di Dark Mode */
+body.theme-dark .toast {
+    background-color: #FFF2BA;
+    color: #121212;
+}
